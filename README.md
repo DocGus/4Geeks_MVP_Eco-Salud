@@ -32,18 +32,15 @@
 - [18. Consideraciones de uso](#18-consideraciones-de-uso)
 - [19. Autor](#19-autor)
 
-
-
+---
 
 ## 1. Descripción del proyecto
 
-**SanArte** es un proyecto de desarrollo de un ecosistema digital orientado a la recopilación, organización y supervisión de antecedentes clínicos, integrando un modelo de aprendizaje clínico supervisado y un flujo estructurado de gestión de información de salud.
+SanArte es un proyecto de desarrollo de un ecosistema digital orientado a la recopilación, organización y supervisión de antecedentes clínicos, integrando un modelo de aprendizaje clínico supervisado y un flujo estructurado de gestión de información de salud.
 
 El proyecto busca establecer una plataforma donde estudiantes, profesionales de la salud y pacientes puedan participar de forma organizada en el proceso de recopilación, revisión y confirmación de antecedentes, respetando las responsabilidades de cada usuario y los controles de acceso definidos por el sistema.
 
-SanArte se desarrolla como un **MVP (Minimum Viable Product)**, priorizando la implementación progresiva de su arquitectura, reglas de negocio, persistencia de datos, autenticación, vinculación de usuarios y gestión de expedientes.
-
----
+SanArte se desarrolla como un MVP (*Minimum Viable Product*), priorizando la implementación progresiva de su arquitectura, reglas de negocio, persistencia de datos, autenticación, vinculación de usuarios y gestión de expedientes.
 
 ## 2. Objetivo
 
@@ -58,8 +55,6 @@ Construir una API REST que permita:
 - Aplicar mecanismos de privacidad, autorización e integridad de datos.
 
 El sistema se desarrollará con una arquitectura modular que permita ampliar progresivamente sus funcionalidades.
-
----
 
 ## 3. Alcance del MVP
 
@@ -77,26 +72,22 @@ El alcance inicial contempla los siguientes módulos:
 | Confirmación | Revisión y confirmación final de antecedentes por parte del paciente. |
 | Trazabilidad | Registro de eventos relevantes y transiciones del expediente. |
 
----
-
 ## 4. Roles del sistema
 
 SanArte contempla cuatro roles principales:
 
 | Rol | Responsabilidad |
 |---|---|
-| **ADMINISTRADOR** | Gestión administrativa de usuarios, validación de profesionales y control del estado administrativo del sistema. |
-| **PROFESIONAL** | Supervisión de estudiantes vinculados y revisión de expedientes relacionados con su ámbito de supervisión. |
-| **ESTUDIANTE** | Recopilación de antecedentes de pacientes vinculados bajo supervisión profesional. |
-| **PACIENTE** | Proporcionar, revisar, corregir y confirmar sus propios antecedentes clínicos. |
+| ADMINISTRADOR | Gestión administrativa de usuarios, validación de profesionales y control del estado administrativo del sistema. |
+| PROFESIONAL | Supervisión de estudiantes vinculados y revisión de expedientes relacionados con su ámbito de supervisión. |
+| ESTUDIANTE | Recopilación de antecedentes de pacientes vinculados bajo supervisión profesional. |
+| PACIENTE | Proporcionar, revisar, corregir y confirmar sus propios antecedentes clínicos. |
 
 ### Principio de acceso
 
 Cada usuario podrá acceder únicamente a las funcionalidades y datos autorizados para su rol y sus vinculaciones dentro del sistema.
 
 El administrador no tendrá acceso al contenido clínico de los antecedentes ni podrá aprobar, corregir o confirmar expedientes en sustitución del profesional o del paciente.
-
----
 
 ## 5. Flujo general del expediente
 
@@ -127,8 +118,6 @@ Las transiciones estarán restringidas por las reglas de negocio y las responsab
 
 Las correcciones solicitadas provocarán el retorno del expediente a `en_progreso`, requiriendo nuevamente el proceso de revisión y aprobación antes de la confirmación final del paciente.
 
----
-
 ## 6. Vinculaciones y supervisión
 
 El modelo contempla relaciones explícitas entre usuarios:
@@ -153,8 +142,6 @@ Las vinculaciones permitirán:
 
 Los identificadores SanArte funcionarán como mecanismos para iniciar solicitudes de vinculación, pero no sustituirán los mecanismos de autorización del sistema.
 
----
-
 ## 7. Privacidad y seguridad
 
 La privacidad de la información constituye uno de los principios centrales del proyecto.
@@ -173,9 +160,7 @@ SanArte contempla:
 - Restricciones para impedir accesos no autorizados.
 - Separación entre gestión administrativa y acceso clínico.
 
-La implementación de estos controles se realizará progresivamente y deberá verificarse mediante pruebas.
-
----
+La implementación de estos controles se realizará progresivamente y deberá verificarse mediante pruebas. Su descripción en este documento representa objetivos y criterios de diseño; no implica que todos los mecanismos estén actualmente implementados.
 
 ## 8. Stack tecnológico
 
@@ -184,14 +169,14 @@ La implementación de estos controles se realizará progresivamente y deberá ve
 | Tecnología | Función |
 |---|---|
 | Python 3.12+ | Lenguaje de programación. |
-| FastAPI | Framework para el desarrollo de la API REST. |
-| Uvicorn | Servidor ASGI. |
+| FastAPI | Framework previsto para el desarrollo de la API REST. |
+| Uvicorn | Servidor ASGI previsto para ejecutar la API. |
 | SQLAlchemy 2 | ORM y gestión de modelos relacionales. |
 | Alembic | Control de versiones y migraciones de base de datos. |
 | Pydantic v2 | Validación y serialización de datos. |
 | Pydantic Settings | Configuración mediante variables de entorno. |
-| Passlib + bcrypt | Hash y verificación de contraseñas. |
-| PyJWT | Emisión y verificación de tokens JWT. |
+| Passlib + bcrypt | Hash y verificación de contraseñas previstos. |
+| PyJWT | Emisión y verificación de tokens JWT previstas. |
 
 ### Base de datos
 
@@ -224,8 +209,6 @@ La implementación de estos controles se realizará progresivamente y deberá ve
 - Visual Studio Code
 - Linux
 - Entorno virtual Python (`venv`)
-
----
 
 ## 9. Arquitectura
 
@@ -264,13 +247,21 @@ flowchart TD
 - **Migrations:** evolución controlada de la estructura de la base de datos.
 - **Tests:** verificación de comportamiento y criterios de aceptación.
 
-La arquitectura busca mantener separadas las responsabilidades para facilitar el mantenimiento, las pruebas y la evolución del proyecto.
-
----
+La arquitectura busca mantener separadas las responsabilidades para facilitar el mantenimiento, las pruebas y la evolución del proyecto. Los componentes que aún no se han desarrollado se incorporarán en las etapas correspondientes.
 
 ## 10. Modelo de datos
 
-El modelo relacional de SanArte se encuentra documentado y contempla **22 tablas**, diseñadas para representar usuarios, perfiles, vinculaciones, expedientes y antecedentes clínicos.
+El modelo relacional de SanArte se encuentra documentado y contempla 22 tablas, diseñadas para representar usuarios, perfiles, vinculaciones, expedientes y antecedentes clínicos.
+
+La Etapa 2 cuenta con los modelos ORM correspondientes y dos revisiones de Alembic: una migración inicial y una migración de seguimiento para endurecer tres restricciones `CHECK`.
+
+### Estado verificado de persistencia
+
+- La conexión desde el entorno local a PostgreSQL 16 está comprobada con la base `sanarte_dev`.
+- La revisión `b9f3a2c7e41d` es la revisión `head` y se encuentra aplicada en esa base.
+- `alembic current` confirmó `b9f3a2c7e41d (head)`.
+- Se verificó en PostgreSQL la presencia de las restricciones para horas por semana, descripción de enfermedad familiar «Otro» y catálogo de portadores.
+- Las consultas de revisión de datos existentes no identificaron registros que incumplieran las reglas comprobadas.
 
 El diseño contempla:
 
@@ -295,20 +286,18 @@ El diseño contempla:
 
 La documentación del modelo de datos se encuentra en la carpeta `src/Docu/`.
 
----
-
 ## 11. Estructura del proyecto
 
+La estructura principal del repositorio es la siguiente:
+
 ```text
-SanArte/
-│
+4Geeks_MVP_Eco-Salud/
 ├── .env
 ├── .env.example
 ├── .gitignore
+├── README.md
 ├── requirements.txt
-│
 └── src/
-    │
     ├── Docu/
     │   ├── 00.0_stack-tecnologico.md
     │   ├── 01.0_requerimientos-funcionales.md
@@ -321,18 +310,25 @@ SanArte/
     │   ├── 07.0_arquitectura-sistema.md
     │   ├── 08.0_implementacion.md
     │   └── 09.0_auditoria.md
-    │
     └── backend/
-        └── app/
-            ├── __init__.py
-            └── core/
-                ├── __init__.py
-                └── config.py
+        ├── alembic.ini
+        ├── alembic/
+        │   ├── env.py
+        │   └── versions/
+        ├── app/
+        │   ├── core/
+        │   │   └── config.py
+        │   ├── db/
+        │   │   ├── base.py
+        │   │   └── session.py
+        │   ├── models/
+        │   └── schemas/
+        ├── pytest.ini
+        └── tests/
+            └── unit/
 ```
 
-> La estructura mostrada representa el estado inicial de la implementación y evolucionará conforme se desarrollen los módulos.
-
----
+La estructura muestra los componentes principales implementados hasta la Etapa 2. Los módulos de API, servicios y funcionalidades adicionales se incorporarán en las etapas correspondientes.
 
 ## 12. Documentación del proyecto
 
@@ -351,8 +347,6 @@ La documentación técnica y funcional se encuentra en `src/Docu/`.
 | `07.0_arquitectura-sistema.md` | Arquitectura, componentes y responsabilidades. |
 | `08.0_implementacion.md` | Guía progresiva de implementación. |
 | `09.0_auditoria.md` | Control y seguimiento del avance. |
-
----
 
 ## 13. Instalación del entorno de desarrollo
 
@@ -408,16 +402,12 @@ Editar `.env` y configurar los valores locales correspondientes.
 Ejemplo de estructura:
 
 ```dotenv
-DATABASE_URL=postgresql://usuario:contraseña@localhost:5432/sanarte_dev
-
+DATABASE_URL=postgresql+asyncpg://usuario:contraseña@localhost:5432/sanarte_dev
 SECRET_KEY=replace_with_a_secure_secret_key
-
 ALGORITHM=HS256
 ```
 
-> El archivo `.env` contiene información local y no debe subirse al repositorio. Utilizar `.env.example` como plantilla de configuración.
-
----
+El archivo `.env` contiene información local y no debe subirse al repositorio. Utilizar `.env.example` como plantilla de configuración.
 
 ## 14. Configuración de la aplicación
 
@@ -429,7 +419,7 @@ Actualmente, la configuración contempla:
 |---|---|
 | `DATABASE_URL` | Dirección de conexión a PostgreSQL; debe usar el esquema `postgresql+asyncpg://`. |
 | `SECRET_KEY` | Clave secreta propia para firmar tokens; no puede estar vacía ni ser el valor de ejemplo. |
-| `ALGORITHM` | Algoritmo de firma del token (`HS256`). |
+| `ALGORITHM` | Algoritmo de firma del token (HS256). |
 | `ACCESS_TOKEN_EXPIRE_MINUTES` | Vigencia del token de acceso en minutos (120). |
 
 La configuración se encuentra en:
@@ -438,32 +428,37 @@ La configuración se encuentra en:
 src/backend/app/core/config.py
 ```
 
-El archivo `.env` se localiza en la raíz del proyecto, sin importar el directorio de ejecución. Para verificar la carga de la configuración sin imprimir credenciales:
+El archivo `.env` se localiza en la raíz del proyecto, sin importar el directorio de ejecución. Para verificar la carga de la configuración sin imprimir credenciales, desde la raíz del repositorio:
 
 ```bash
 PYTHONPATH=src/backend python -c "from app.core.config import settings; print('Configuración cargada correctamente'); print('ACCESS_TOKEN_EXPIRE_MINUTES:', settings.ACCESS_TOKEN_EXPIRE_MINUTES); print('ALGORITHM:', settings.ALGORITHM)"
 ```
 
-Para ejecutar las pruebas de la configuración, desde `src/backend`:
+Para ejecutar las pruebas automatizadas de backend, desde `src/backend`:
 
 ```bash
-python -m pytest -q
+python -m pytest -v
 ```
 
-Esta comprobación valida la carga de la configuración sin imprimir credenciales.
+La suite verificada en el entorno local completó 34 pruebas exitosas. Ruff también terminó sin errores al ejecutar `ruff check .` desde `src/backend`.
 
-> La API se encuentra en fase de implementación. Los comandos de ejecución del servidor y los endpoints estarán disponibles conforme se completen sus respectivas etapas.
+Para consultar el estado de las migraciones, desde `src/backend`:
 
----
+```bash
+alembic current
+alembic heads
+```
+
+La API se encuentra en fase de implementación. Los comandos de ejecución del servidor y los endpoints estarán disponibles conforme se completen sus respectivas etapas.
 
 ## 15. Roadmap de implementación
 
 El desarrollo se organiza en ocho etapas progresivas.
 
 | Etapa | Módulo | Estado |
-|:---:|---|---|
+|---:|---|---|
 | 1 | Entorno Python, configuración y dependencias | ✅ Completada |
-| 2 | Modelos ORM, Alembic y PostgreSQL | ⚪ Pendiente |
+| 2 | Modelos ORM, Alembic y configuración de persistencia | 🟡 Implementada; en proceso de cierre formal |
 | 3 | Servidor FastAPI, middleware y errores | ⚪ Pendiente |
 | 4 | Autenticación JWT, usuarios y administrador | ⚪ Pendiente |
 | 5 | Vinculaciones jerárquicas permanentes | ⚪ Pendiente |
@@ -471,19 +466,15 @@ El desarrollo se organiza en ocho etapas progresivas.
 | 7 | Formulario clínico de antecedentes | ⚪ Pendiente |
 | 8 | Pruebas automatizadas, integración y entrega | ⚪ Pendiente |
 
-El progreso se registra en el documento:
+La Etapa 2 cuenta con 22 tablas registradas en el metadata ORM, configuración de sesiones asíncronas, migración inicial y una migración de seguimiento versionada. La conexión a `sanarte_dev` y la aplicación de la revisión `b9f3a2c7e41d` fueron verificadas.
 
-```text
-src/Docu/09.0_auditoria.md
-```
+El cierre formal de la Etapa 2 permanece sujeto a completar la revisión integral del repositorio y de la documentación, y a registrar la evidencia final en `src/Docu/09.0_auditoria.md`.
 
-Cada tarea se distingue entre:
+El progreso se registra en ese documento. Cada tarea se distingue entre:
 
 - **Implementado:** el código o configuración correspondiente existe.
 - **Verificado:** el comportamiento ha sido comprobado mediante comandos o pruebas.
 - **Pendiente:** la actividad todavía no se ha completado.
-
----
 
 ## 16. Control de versiones
 
@@ -535,8 +526,6 @@ Ejemplo:
 git commit -m "feat: implementa modelo de usuarios"
 ```
 
----
-
 ## 17. Criterios generales de calidad
 
 Durante el desarrollo se buscará:
@@ -552,9 +541,7 @@ Durante el desarrollo se buscará:
 - Documentar decisiones técnicas.
 - Probar las funcionalidades antes de considerarlas verificadas.
 - Diferenciar funcionalidades planificadas de funcionalidades implementadas.
-- Mantener actualizada la documentación conforme evoluciona el sistema.
-
----
+- Mantener actualizada la documentación conforme evoluciona el proyecto.
 
 ## 18. Consideraciones de uso
 
@@ -564,15 +551,11 @@ El MVP no debe considerarse un sistema clínico de producción ni sustituye la v
 
 Las funcionalidades, mecanismos de seguridad y controles de privacidad descritos en la documentación se implementarán y verificarán progresivamente. Su presencia en el diseño no implica que todos se encuentren actualmente operativos.
 
----
-
 ## 19. Autor
 
-**Gustavo Andrés Santoyo Benavides**
+Gustavo Andrés Santoyo Benavides
 
 Proyecto de desarrollo Full Stack.
-
----
 
 <p align="center">
   <strong>SanArte — Tecnología, aprendizaje y organización de la información en salud.</strong>

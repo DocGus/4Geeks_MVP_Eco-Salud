@@ -1,6 +1,7 @@
 import pytest
-from app.core.config import CLAVE_SECRETA_EJEMPLO, Settings
 from pydantic import ValidationError
+
+from app.core.config import CLAVE_SECRETA_EJEMPLO, Settings
 
 URL_VALIDA = "postgresql+asyncpg://usuario:contrasena@localhost:5432/sanarte_dev"
 CLAVE_VALIDA = "una-clave-propia-para-pruebas"
