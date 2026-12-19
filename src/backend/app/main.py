@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.core.exceptions import registrar_manejadores_excepciones
 from app.db.session import motor
 
 
@@ -30,3 +31,5 @@ app.add_middleware(
     allow_headers=["Authorization", "Content-Type"],
     allow_credentials=False,
 )
+
+registrar_manejadores_excepciones(app)
