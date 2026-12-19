@@ -7,7 +7,7 @@ from app import main
 
 
 def test_crea_la_aplicacion_fastapi_con_metadatos_de_sanarte():
-    assert main.app.title == "SanArte API"
+    assert main.app.title == "API de SanArte"
     assert main.app.description == (
         "API de SanArte para la gestión de antecedentes de salud."
     )
@@ -71,7 +71,7 @@ def test_preflight_acepta_metodos_y_encabezados_configurados():
 
 
 def test_cors_conserva_metadatos_y_lifespan(monkeypatch):
-    assert main.app.title == "SanArte API"
+    assert main.app.title == "API de SanArte"
     assert main.app.description == (
         "API de SanArte para la gestión de antecedentes de salud."
     )

@@ -8,7 +8,18 @@ from app.db.session import SesionLocal
 router = APIRouter()
 
 
-@router.get("/health")
+@router.get(
+    "/health",
+    tags=["Salud"],
+    summary="Comprobar el estado de la API",
+    description=(
+        "Verifica que la API está disponible y comprueba la conexión con PostgreSQL."
+    ),
+    responses={
+        200: {"description": "La API y PostgreSQL están disponibles."},
+        503: {"description": "PostgreSQL no está disponible."},
+    },
+)
 async def comprobar_salud() -> JSONResponse:
     try:
         async with SesionLocal() as sesion:

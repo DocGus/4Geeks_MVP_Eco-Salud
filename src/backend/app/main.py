@@ -19,9 +19,18 @@ async def lifespan(_app: FastAPI) -> AsyncIterator[None]:
 
 
 app = FastAPI(
-    title="SanArte API",
+    title="API de SanArte",
     description="API de SanArte para la gestión de antecedentes de salud.",
     version="0.1.0",
+    openapi_tags=[
+        {
+            "name": "Salud",
+            "description": (
+                "Comprobación del estado del servidor y de la disponibilidad "
+                "de PostgreSQL."
+            ),
+        }
+    ],
     lifespan=lifespan,
 )
 
