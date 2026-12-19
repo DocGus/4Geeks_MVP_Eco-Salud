@@ -4,6 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
+from app.api.health import router as health_router
 from app.core.exceptions import registrar_manejadores_excepciones
 from app.db.session import motor
 
@@ -32,4 +33,5 @@ app.add_middleware(
     allow_credentials=False,
 )
 
+app.include_router(health_router)
 registrar_manejadores_excepciones(app)
