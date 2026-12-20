@@ -27,8 +27,18 @@ def test_token_acceso_contiene_claims_y_se_decodifica():
 
 
 def test_token_manipulado_es_rechazado():
+    import base64
+
     token = security.crear_token_acceso(str(uuid4()), "ESTUDIANTE")
-    manipulado = f"{token[:-1]}{'a' if token[-1] != 'a' else 'b'}"
+    partes = token.split(".")
+    firma = partes[2]
+
+    firma_bytes = base64.urlsafe_b64decode(
+        firma + "=" * (-len(firma) % 4)
+    )
+    firma_alterada = bytes([firma_bytes[0] ^ 1]) + firma_bytes[1:]
+    partes[2] = base64.urlsafe_b64encode(firma_alterada).decode().rstrip("=")
+    manipulado = ".".join(partes)
 
     with pytest.raises(jwt.InvalidTokenError):
         security.decodificar_token_acceso(manipulado)

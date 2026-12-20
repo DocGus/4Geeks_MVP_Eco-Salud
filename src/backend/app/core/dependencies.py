@@ -65,6 +65,17 @@ def requerir_roles(*roles: RolUsuario | str) -> Callable:
     return dependencia
 
 
+async def requerir_usuario_activo(
+    usuario: Annotated[Usuario, Depends(obtener_usuario_actual)],
+) -> Usuario:
+    if not usuario.esta_activo:
+        raise HTTPException(
+            status_code=403,
+            detail="La cuenta está inactiva.",
+        )
+    return usuario
+
+
 async def requerir_administrador_operativo(
     usuario: Annotated[Usuario, Depends(obtener_usuario_actual)],
     sesion: SesionDependencia,

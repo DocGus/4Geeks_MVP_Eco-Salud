@@ -6,6 +6,7 @@ from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.ext.asyncio import AsyncSession
 
+from app.core.constants import ALFABETO_SANARTE
 from app.core.security import hash_contrasena
 from app.models.enums import (
     EstadoSolicitud,
@@ -29,7 +30,6 @@ from app.schemas.usuario import (
     UsuarioRegistro,
 )
 
-ALFABETO_SANARTE = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
 # El bloqueo es transaccional y no requiere una tabla o migración adicional.
 _BLOQUEO_ULTIMO_ADMINISTRADOR = 847231
 
