@@ -372,3 +372,94 @@ def test_historial_devuelve_eventos_en_orden():
     assert resultado[0]["id"] == evento.id
     assert resultado[0]["actor_id"] == paciente.id
     assert resultado[0]["estado_destino"] is EstadoExpediente.en_progreso
+
+
+def test_estudiante_con_vinculacion_activa_puede_acceder():
+    estudiante = usuario(RolUsuario.ESTUDIANTE)
+    paciente = usuario(RolUsuario.PACIENTE)
+    registro = expediente(paciente.id)
+    sesion = SesionFalsa()
+    sesion.scalar.return_value = uuid4()
+
+    resultado = ejecutar(
+        expediente_service._tiene_acceso(
+            sesion, estudiante, registro
+        )
+    )
+
+    assert resultado is True
+    sesion.scalar.assert_awaited_once()
+
+
+def test_estudiante_sin_vinculacion_activa_no_puede_acceder():
+    estudiante = usuario(RolUsuario.ESTUDIANTE)
+    paciente = usuario(RolUsuario.PACIENTE)
+    registro = expediente(paciente.id)
+    sesion = SesionFalsa()
+    sesion.scalar.return_value = None
+
+    resultado = ejecutar(
+        expediente_service._tiene_acceso(
+            sesion, estudiante, registro
+        )
+    )
+
+    assert resultado is False
+    sesion.scalar.assert_awaited_once()
+
+
+def test_profesional_con_cadena_activa_puede_acceder():
+    profesional = usuario(RolUsuario.PROFESIONAL)
+    paciente = usuario(RolUsuario.PACIENTE)
+    registro = expediente(paciente.id)
+    sesion = SesionFalsa()
+    sesion.scalar.side_effect = [
+        SimpleNamespace(id=uuid4()),
+        uuid4(),
+    ]
+
+    resultado = ejecutar(
+        expediente_service._tiene_acceso(
+            sesion, profesional, registro
+        )
+    )
+
+    assert resultado is True
+    assert sesion.scalar.await_count == 2
+
+
+def test_profesional_sin_perfil_validado_no_puede_acceder():
+    profesional = usuario(RolUsuario.PROFESIONAL)
+    paciente = usuario(RolUsuario.PACIENTE)
+    registro = expediente(paciente.id)
+    sesion = SesionFalsa()
+    sesion.scalar.return_value = None
+
+    resultado = ejecutar(
+        expediente_service._tiene_acceso(
+            sesion, profesional, registro
+        )
+    )
+
+    assert resultado is False
+    sesion.scalar.assert_awaited_once()
+
+
+def test_profesional_sin_vinculacion_activa_no_puede_acceder():
+    profesional = usuario(RolUsuario.PROFESIONAL)
+    paciente = usuario(RolUsuario.PACIENTE)
+    registro = expediente(paciente.id)
+    sesion = SesionFalsa()
+    sesion.scalar.side_effect = [
+        SimpleNamespace(id=uuid4()),
+        None,
+    ]
+
+    resultado = ejecutar(
+        expediente_service._tiene_acceso(
+            sesion, profesional, registro
+        )
+    )
+
+    assert resultado is False
+    assert sesion.scalar.await_count == 2
