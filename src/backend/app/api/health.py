@@ -3,7 +3,7 @@ from fastapi.responses import JSONResponse
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 
-from app.db.session import SesionLocal
+from app.core.dependencies import SesionDependencia
 
 router = APIRouter()
 
@@ -20,10 +20,9 @@ router = APIRouter()
         503: {"description": "PostgreSQL no está disponible."},
     },
 )
-async def comprobar_salud() -> JSONResponse:
+async def comprobar_salud(sesion: SesionDependencia) -> JSONResponse:
     try:
-        async with SesionLocal() as sesion:
-            await sesion.execute(text("SELECT 1"))
+        await sesion.execute(text("SELECT 1"))
     except SQLAlchemyError:
         return JSONResponse(
             status_code=503,

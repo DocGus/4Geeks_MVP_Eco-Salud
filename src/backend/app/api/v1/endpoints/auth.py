@@ -3,8 +3,10 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException, status
 
 from app.core.config import settings
-from app.core.dependencies import requerir_usuario_operativo
-from app.db.session import SesionLocal
+from app.core.dependencies import (
+    SesionDependencia,
+    requerir_usuario_operativo,
+)
 from app.models.usuarios import Usuario
 from app.schemas.token import LoginEntrada, TokenRespuesta
 from app.schemas.usuario import UsuarioRespuesta
@@ -19,11 +21,13 @@ router = APIRouter(prefix="/auth", tags=["Autenticación"])
     summary="Iniciar sesión",
     responses={401: {"description": "Credenciales inválidas."}},
 )
-async def iniciar_sesion(datos: LoginEntrada) -> TokenRespuesta:
-    async with SesionLocal() as sesion:
-        usuario = await autenticar_usuario(
-            sesion, datos.correo_electronico.strip().lower(), datos.contrasena
-        )
+async def iniciar_sesion(
+    datos: LoginEntrada,
+    sesion: SesionDependencia,
+) -> TokenRespuesta:
+    usuario = await autenticar_usuario(
+        sesion, datos.correo_electronico.strip().lower(), datos.contrasena
+    )
     if usuario is None:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,

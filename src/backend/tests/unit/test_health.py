@@ -4,7 +4,7 @@ from fastapi.testclient import TestClient
 from sqlalchemy.exc import SQLAlchemyError
 
 from app import main
-from app.api import health
+from app.db.session import obtener_sesion
 
 
 class SesionPrueba:
@@ -12,23 +12,19 @@ class SesionPrueba:
         self.execute = AsyncMock(side_effect=error)
         self.cerrada = False
 
-    async def __aenter__(self):
-        return self
-
-    async def __aexit__(self, _tipo, _valor, _traza):
-        self.cerrada = True
-
-
-class FabricaSesionPrueba:
-    def __init__(self, sesion: SesionPrueba):
-        self.sesion = sesion
-
-    def __call__(self):
-        return self.sesion
-
 
 def hacer_cliente(monkeypatch, sesion: SesionPrueba) -> TestClient:
-    monkeypatch.setattr(health, "SesionLocal", FabricaSesionPrueba(sesion))
+    async def obtener_sesion_prueba():
+        try:
+            yield sesion
+        finally:
+            sesion.cerrada = True
+
+    monkeypatch.setitem(
+        main.app.dependency_overrides,
+        obtener_sesion,
+        obtener_sesion_prueba,
+    )
     return TestClient(main.app, raise_server_exceptions=False)
 
 
