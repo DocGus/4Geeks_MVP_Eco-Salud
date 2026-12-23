@@ -60,3 +60,24 @@ def test_token_vencido_es_rechazado(monkeypatch):
 
     with pytest.raises(jwt.ExpiredSignatureError):
         security.decodificar_token_acceso(token)
+
+
+def test_token_de_tipo_incorrecto_es_rechazado():
+    ahora = datetime.now(UTC)
+    token = jwt.encode(
+        {
+            "sub": str(uuid4()),
+            "rol": "PACIENTE",
+            "iat": ahora,
+            "exp": ahora + timedelta(minutes=5),
+            "tipo": "refresh",
+        },
+        security.settings.SECRET_KEY,
+        algorithm=security.settings.ALGORITHM,
+    )
+
+    with pytest.raises(
+        jwt.InvalidTokenError,
+        match="Tipo de token no válido",
+    ):
+        security.decodificar_token_acceso(token)
